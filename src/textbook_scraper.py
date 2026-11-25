@@ -92,7 +92,7 @@ class AmericanYawpScraper:
             entry_content = soup.find('div', class_='entry-content')
             if not entry_content:
                 print(f"Could not find entry-content div for {url}")
-                return None
+                return None, []
 
             # Get proper chapter title (should be the second h1, not the first "THE AMERICAN YAWP")
             h1_tags = soup.find_all('h1')
@@ -114,6 +114,7 @@ class AmericanYawpScraper:
 
             # Track if we're in the content area (Introduction to Conclusion)
             in_content_area = False
+            section_list = []  # Track sections for TOC
 
             for section in sections:
                 section_title = self.clean_text(section.get_text())
@@ -124,34 +125,52 @@ class AmericanYawpScraper:
 
                 # Stop after Conclusion
                 if 'conclusion' in section_title.lower():
-                    # Include the conclusion section
-                    markdown_content += self.element_to_markdown(section)
+                    # Include the conclusion section as H2
+                    markdown_content += f"## {section_title}\n\n"
+                    section_list.append(section_title)
 
                     # Get conclusion content
                     current = section.next_sibling
                     while current and (not hasattr(current, 'name') or current.name != 'h1'):
                         if hasattr(current, 'name') and current.name in ['p', 'h2', 'h3', 'h4', 'ul', 'ol', 'blockquote']:
-                            markdown_content += self.element_to_markdown(current)
+                            # Shift heading levels down by 1 (h2->h3, h3->h4, etc.)
+                            if current.name == 'h2':
+                                markdown_content += f"### {self.clean_text(current.get_text())}\n\n"
+                            elif current.name == 'h3':
+                                markdown_content += f"#### {self.clean_text(current.get_text())}\n\n"
+                            elif current.name == 'h4':
+                                markdown_content += f"##### {self.clean_text(current.get_text())}\n\n"
+                            else:
+                                markdown_content += self.element_to_markdown(current)
                         current = current.next_sibling
 
                     break  # Stop after conclusion
 
                 if in_content_area:
-                    # Add section header
-                    markdown_content += self.element_to_markdown(section)
+                    # Add section header as H2 instead of H1
+                    markdown_content += f"## {section_title}\n\n"
+                    section_list.append(section_title)
 
                     # Get content between this h1 and the next h1
                     current = section.next_sibling
                     while current and (not hasattr(current, 'name') or current.name != 'h1'):
                         if hasattr(current, 'name') and current.name in ['p', 'h2', 'h3', 'h4', 'ul', 'ol', 'blockquote']:
-                            markdown_content += self.element_to_markdown(current)
+                            # Shift heading levels down by 1 (h2->h3, h3->h4, etc.)
+                            if current.name == 'h2':
+                                markdown_content += f"### {self.clean_text(current.get_text())}\n\n"
+                            elif current.name == 'h3':
+                                markdown_content += f"#### {self.clean_text(current.get_text())}\n\n"
+                            elif current.name == 'h4':
+                                markdown_content += f"##### {self.clean_text(current.get_text())}\n\n"
+                            else:
+                                markdown_content += self.element_to_markdown(current)
                         current = current.next_sibling
 
-            return markdown_content
+            return markdown_content, section_list
 
         except Exception as e:
             print(f"Error scraping {url}: {e}")
-            return None
+            return None, []
 
     def sanitize_filename(self, filename):
         """Sanitize filename by removing invalid characters"""
@@ -162,9 +181,9 @@ class AmericanYawpScraper:
 
     def scrape_all_chapters(self, urls_file):
         """Scrape all chapters from the URLs file"""
-        # Read URLs
+        # Read URLs, ignoring comments (lines starting with #)
         with open(urls_file, 'r') as f:
-            urls = [line.strip() for line in f if line.strip()]
+            urls = [line.strip() for line in f if line.strip() and not line.strip().startswith('#')]
 
         print(f"Found {len(urls)} chapters to scrape")
 
@@ -181,7 +200,7 @@ class AmericanYawpScraper:
         for i, url in enumerate(urls, 1):
             print(f"\n--- Chapter {i}/{len(urls)} ---")
 
-            content = self.scrape_chapter_content(url)
+            content, sections = self.scrape_chapter_content(url)
 
             if content:
                 # Extract chapter title from content for filename
@@ -201,12 +220,13 @@ class AmericanYawpScraper:
                     f.write(content)
                 print(f"Saved: {filename}")
 
-                # Store chapter info
+                # Store chapter info with sections
                 chapter_info.append({
                     'number': i,
                     'title': chapter_title,
                     'filename': f"{safe_filename}.md",
-                    'url': url
+                    'url': url,
+                    'sections': sections
                 })
 
                 # Add to combined content
@@ -216,9 +236,22 @@ class AmericanYawpScraper:
             if i < len(urls):
                 time.sleep(self.delay)
 
-        # Save combined file
+        # Build table of contents for combined file
+        toc = "# Table of Contents\n\n"
+        toc += f"*Generated on: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*\n\n"
+
+        for chapter in chapter_info:
+            toc += f"## {chapter['title']}\n"
+            for section in chapter['sections']:
+                toc += f"  - {section}\n"
+            toc += "\n"
+
+        toc += "---\n\n"
+
+        # Save combined file with TOC at the beginning
         combined_filename = os.path.join(run_dir, 'all_chapters_combined.md')
         with open(combined_filename, 'w', encoding='utf-8') as f:
+            f.write(toc)
             f.write(all_content)
 
         # Save chapter index

@@ -1,0 +1,539 @@
+2025-09-22 06:03:34 | ============================================================
+2025-09-22 06:03:34 | Running Einstellung Effect Experiment
+2025-09-22 06:03:34 | Strategy: sgd
+2025-09-22 06:03:34 | Backbone: resnet18
+2025-09-22 06:03:34 | Seed: 42
+2025-09-22 06:03:34 | Mode: interactive
+2025-09-22 06:03:34 | ============================================================
+2025-09-22 06:03:34 | 🔍 EXPERIMENT CONFIGURATION DEBUG:
+2025-09-22 06:03:34 |    - Model: sgd
+2025-09-22 06:03:34 |    - Backbone: resnet18
+2025-09-22 06:03:34 |    - Execution mode: interactive
+2025-09-22 06:03:34 |    - Kwargs: {'epochs': 3, 'debug': True}
+2025-09-22 06:03:34 |    - Found 2 existing checkpoints
+2025-09-22 06:03:34 | 📁 Found existing checkpoints:
+2025-09-22 06:03:34 |    1. sgd_seq-cifar100-einstellung_None_0_50_20250921-162115_60c9cc46_last.pt
+2025-09-22 06:03:34 |    2. sgd_seq-cifar100-einstellung_None_0_50_20250921-030923_a262f3c0_last.pt
+2025-09-22 06:03:34 |
+🤔 Recommendation: Use --force_retrain for full Einstellung analysis
+2025-09-22 06:03:34 |    Checkpoint mode provides limited metrics
+2025-09-22 06:03:34 | ✓ Defaulting to retrain for comprehensive Einstellung metrics
+2025-09-22 06:03:34 | 🧠 EINSTELLUNG COMPREHENSIVE MODE:
+2025-09-22 06:03:34 |    - Full training will be performed
+2025-09-22 06:03:34 |    - Complete ERI metrics will be available
+2025-09-22 06:03:34 |    - Attention analysis not available (CNN backbone)
+2025-09-22 06:03:34 |      Use --backbone vit for attention analysis
+2025-09-22 06:03:34 | 🧠 DATASET SELECTION:
+2025-09-22 06:03:34 |    - Backbone: resnet18
+2025-09-22 06:03:34 |    - Selected dataset: seq-cifar100-einstellung
+2025-09-22 06:03:34 |    - Contains 'einstellung': True
+2025-09-22 06:03:34 | 🐛 DEBUG MODE: Using shorter training epochs for faster testing
+2025-09-22 06:03:34 |    - Debug epochs: 10 (full training: 50)
+2025-09-22 06:03:34 | 🧠 Activating Einstellung Effect evaluation integration...
+2025-09-22 06:03:34 |    ✓ Einstellung flags added to command
+2025-09-22 06:03:34 | Starting training with comprehensive Einstellung evaluation...
+2025-09-22 06:03:34 | 🚀 COMMAND EXECUTION DEBUG:
+2025-09-22 06:03:34 |    Command: /opt/anaconda3/bin/python main.py --dataset seq-cifar100-einstellung --model sgd --backbone resnet18 --seed 42 --n_epochs 3 --batch_size 32 --lr 0.01 --num_workers 4 --non_verbose 0 --results_path ./einstellung_results/sgd_resnet18_seed42 --savecheck last --base_path ./data --einstellung_evaluation_subsets 1 --einstellung_extract_attention 1 --einstellung_apply_shortcut 1 --einstellung_adaptation_threshold 0.8
+2025-09-22 06:03:34 |    Working directory: /Users/samgu/Programming Projects/RESEARCH/shortcut-attention
+2025-09-22 06:03:34 |    Dataset argument: --dataset seq-cifar100-einstellung
+2025-09-22 06:03:34 |    Einstellung detection test: True
+2025-09-22 06:03:34 | Running command: /opt/anaconda3/bin/python main.py --dataset seq-cifar100-einstellung --model sgd --backbone resnet18 --seed 42 --n_epochs 3 --batch_size 32 --lr 0.01 --num_workers 4 --non_verbose 0 --results_path ./einstellung_results/sgd_resnet18_seed42 --savecheck last --base_path ./data --einstellung_evaluation_subsets 1 --einstellung_extract_attention 1 --einstellung_apply_shortcut 1 --einstellung_adaptation_threshold 0.8
+2025-09-22 06:03:34 | 🚀 Starting training - you should see progress output below:
+2025-09-22 06:03:34 |
+2025-09-22 06:03:35 | [INFO] 22-Sep-25 06:03:35 - Running Mammoth! on SamtekiMacBook-Pro-3.local. (if you see this message more than once, you are probably importing something wrong)
+2025-09-22 06:03:36 | [WARNING] 22-Sep-25 06:03:36 - Error in model first_stage_starprompt
+2025-09-22 06:03:36 | [WARNING] 22-Sep-25 06:03:36 - `quadprog` not found, trying with `qpsolvers`. Note that the code is only tested with `quadprog`.
+2025-09-22 06:03:36 | [WARNING] 22-Sep-25 06:03:36 - Warning: qpsolvers not found (GEM and A-GEM will not work)
+2025-09-22 06:03:36 | [WARNING] 22-Sep-25 06:03:36 - Error in model agem_r
+2025-09-22 06:03:36 | [WARNING] 22-Sep-25 06:03:36 - Error in model xder_rpc_casper
+2025-09-22 06:03:36 | [INFO] 22-Sep-25 06:03:36 - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-09-22 06:03:36 | [INFO] 22-Sep-25 06:03:36 - NumExpr defaulting to 8 threads.
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model lws
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model integrated_methods_registry
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model agem
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model icarl_casper
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model llava
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model starprompt
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model gpm_dgr_hybrid
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model cgil
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model second_stage_starprompt
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model er_ace_casper
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model derpp_casper
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model gem
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Error in model clip
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Initializing Integrated Methods Registry...
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Registered integrated method: gpm
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Registered integrated method: dgr
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Integrated Methods Registry initialized with 2 methods
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Trying to load default configuration for model sgd but no configuration file found in None.
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - Default configuration file not found for dataset seq-cifar100-einstellung. Using the defaults specified in the dataset class (if available).
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - `lr_scheduler` set to multisteplr, overrides default from dataset.
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Saving checkpoint into: sgd_seq-cifar100-einstellung_None_0_3_20250922-060337_bbc5d7c7
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -
+2025-09-22 06:03:37 | ╔═══════════════════════ CONFIGURATION ═══════════════════════╗
+2025-09-22 06:03:37 | ║ Basic arguments:
+2025-09-22 06:03:37 | ║   • backbone: resnet18
+2025-09-22 06:03:37 | ║   • dataset: seq-cifar100-einstellung
+2025-09-22 06:03:37 | ║   • load_best_args: False
+2025-09-22 06:03:37 | ║   • model: sgd
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Configuration arguments:
+2025-09-22 06:03:37 | ║   • model_config: default
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Backbone arguments:
+2025-09-22 06:03:37 | ║   • num_filters: 64
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Management arguments:
+2025-09-22 06:03:37 | ║   • base_path: ./data
+2025-09-22 06:03:37 | ║   • ckpt_name: sgd_seq-cifar100-einstellung_None_0_3_20250922-060337_bbc5d7c7
+2025-09-22 06:03:37 | ║   • code_optimization: 0
+2025-09-22 06:03:37 | ║   • debug_mode: False
+2025-09-22 06:03:37 | ║   • disable_log: False
+2025-09-22 06:03:37 | ║   • distributed: no
+2025-09-22 06:03:37 | ║   • enable_other_metrics: False
+2025-09-22 06:03:37 | ║   • inference_only: False
+2025-09-22 06:03:37 | ║   • non_verbose: False
+2025-09-22 06:03:37 | ║   • num_workers: 4
+2025-09-22 06:03:37 | ║   • permute_classes: False
+2025-09-22 06:03:37 | ║   • results_path: ./einstellung_results/sgd_resnet18_seed42
+2025-09-22 06:03:37 | ║   • save_checkpoint_mode: safe
+2025-09-22 06:03:37 | ║   • savecheck: last
+2025-09-22 06:03:37 | ║   • seed: 42
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Wandb arguments:
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Experiment arguments:
+2025-09-22 06:03:37 | ║   • batch_size: 32
+2025-09-22 06:03:37 | ║   • eval_future: False
+2025-09-22 06:03:37 | ║   • joint: 0
+2025-09-22 06:03:37 | ║   • label_perc: 1.000000
+2025-09-22 06:03:37 | ║   • label_perc_by_class: 1.000000
+2025-09-22 06:03:37 | ║   • lr: 0.010000
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Validation and fitting arguments:
+2025-09-22 06:03:37 | ║   • early_stopping_epsilon: 0.000001
+2025-09-22 06:03:37 | ║   • early_stopping_freq: 1
+2025-09-22 06:03:37 | ║   • early_stopping_metric: loss
+2025-09-22 06:03:37 | ║   • early_stopping_patience: 5
+2025-09-22 06:03:37 | ║   • fitting_mode: epochs
+2025-09-22 06:03:37 | ║   • n_epochs: 3
+2025-09-22 06:03:37 | ║   • validation_mode: current
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Optimizer and learning rate scheduler arguments:
+2025-09-22 06:03:37 | ║   • drop_last: False
+2025-09-22 06:03:37 | ║   • lr_milestones: [35, 45]
+2025-09-22 06:03:37 | ║   • lr_scheduler: multisteplr
+2025-09-22 06:03:37 | ║   • optim_mom: 0.000000
+2025-09-22 06:03:37 | ║   • optim_nesterov: False
+2025-09-22 06:03:37 | ║   • optim_wd: 0.000000
+2025-09-22 06:03:37 | ║   • optimizer: sgd
+2025-09-22 06:03:37 | ║   • sched_multistep_lr_gamma: 0.100000
+2025-09-22 06:03:37 | ║   • scheduler_mode: epoch
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Noise arguments:
+2025-09-22 06:03:37 | ║   • cache_path_noisy_labels: noisy_labels
+2025-09-22 06:03:37 | ║   • disable_noisy_labels_cache: False
+2025-09-22 06:03:37 | ║   • noise_rate: 0.000000
+2025-09-22 06:03:37 | ║   • noise_type: symmetric
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ║ Einstellung Effect arguments:
+2025-09-22 06:03:37 | ║   • einstellung_adaptation_threshold: 0.800000
+2025-09-22 06:03:37 | ║   • einstellung_apply_shortcut: True
+2025-09-22 06:03:37 | ║   • einstellung_evaluation_subsets: True
+2025-09-22 06:03:37 | ║   • einstellung_extract_attention: True
+2025-09-22 06:03:37 | ║   • einstellung_mask_shortcut: False
+2025-09-22 06:03:37 | ║   • einstellung_patch_color: [255, 0, 255]
+2025-09-22 06:03:37 | ║   • einstellung_patch_size: 4
+2025-09-22 06:03:37 | ║
+2025-09-22 06:03:37 | ╚════════════════════════════════════════════════════════════╝
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - 🔍 MAIN FUNCTION STARTING - Checking for Einstellung integration...
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    Dataset: seq-cifar100-einstellung
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    🧠 Einstellung dataset detected - integration should activate
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - MPS support is still experimental. Use at your own risk!
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Using device mps
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Dataset created: seq-cifar100-einstellung
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - `wandb_entity` and `wandb_project` not set. Disabling wandb.
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Using backbone: resnet18
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - 🧠 ATTEMPTING EINSTELLUNG INTEGRATION...
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ============================================================
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - EINSTELLUNG INTEGRATION DEBUG
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ============================================================
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Dataset: seq-cifar100-einstellung
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Dataset name check: 'seq-cifar100-einstellung' contains 'einstellung': True
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Dataset name check passed - attempting to create evaluator...
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 - ⚠️  Attention extraction requested but not supported for backbone 'resnet18'
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 -    Attention analysis is only available for Vision Transformer (ViT) models
+2025-09-22 06:03:37 | [WARNING] 22-Sep-25 06:03:37 -    Disabling attention extraction for this experiment
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Evaluator creation: True
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Evaluator created successfully
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Applying training function patches...
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Stored original training function
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Patched utils.training.train
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Stored original meta_begin_task and meta_end_task
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Patched ContinualModel.meta_begin_task and meta_end_task
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Training function patches applied
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - 🧠 EINSTELLUNG EFFECT INTEGRATION ENABLED SUCCESSFULLY
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Evaluator: Active
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Training hooks: Patched
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Subset evaluation: Enabled
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Attention extraction: Configured
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Global epoch tracking: Enabled
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ============================================================
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    ✅ Einstellung integration ENABLED successfully
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - Using ResNet as backbone
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - ✓ Model created: Sgd
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - 🚀 PATCHED TRAINING FUNCTION CALLED
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Model: Sgd
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Dataset: seq-cifar100-einstellung
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 -    - Evaluator active: True
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - 🔄 CALLING ORIGINAL TRAINING WITH EINSTELLUNG HOOKS
+2025-09-22 06:03:37 | [INFO] 22-Sep-25 06:03:37 - 🔄 Calling stored original training function...
+2025-09-22 06:03:39 | [INFO] 22-Sep-25 06:03:39 - Using 4 workers for the dataloader.
+2025-09-22 06:03:39 | [INFO] 22-Sep-25 06:03:39 - Using 4 workers for the dataloader.
+2025-09-22 06:03:39 | [INFO] 22-Sep-25 06:03:39 - 🎯 Starting task 0 - Einstellung evaluation enabled: True
+2025-09-22 06:03:39 | [INFO] 22-Sep-25 06:03:39 - Starting Einstellung evaluation for task 0
+2025-09-22 06:03:39 |
+2025-09-22 06:03:39 |   0%|          | 0/1875 [00:00<?, ?it/s]
+2025-09-22 06:03:52 | ============================================================
+2025-09-22 06:03:52 | Running Einstellung Effect Experiment
+2025-09-22 06:03:52 | Strategy: sgd
+2025-09-22 06:03:52 | Backbone: resnet18
+2025-09-22 06:03:52 | Seed: 42
+2025-09-22 06:03:52 | Mode: interactive
+2025-09-22 06:03:52 | ============================================================
+2025-09-22 06:03:52 | 🔍 EXPERIMENT CONFIGURATION DEBUG:
+2025-09-22 06:03:52 |    - Model: sgd
+2025-09-22 06:03:52 |    - Backbone: resnet18
+2025-09-22 06:03:52 |    - Execution mode: interactive
+2025-09-22 06:03:52 |    - Kwargs: {'epochs': 3, 'debug': True}
+2025-09-22 06:03:52 |    - Found 2 existing checkpoints
+2025-09-22 06:03:52 | 📁 Found existing checkpoints:
+2025-09-22 06:03:52 |    1. sgd_seq-cifar100-einstellung_None_0_50_20250921-162115_60c9cc46_last.pt
+2025-09-22 06:03:52 |    2. sgd_seq-cifar100-einstellung_None_0_50_20250921-030923_a262f3c0_last.pt
+2025-09-22 06:03:52 |
+🤔 Recommendation: Use --force_retrain for full Einstellung analysis
+2025-09-22 06:03:52 |    Checkpoint mode provides limited metrics
+2025-09-22 06:03:52 | ✓ Defaulting to retrain for comprehensive Einstellung metrics
+2025-09-22 06:03:52 | 🧠 EINSTELLUNG COMPREHENSIVE MODE:
+2025-09-22 06:03:52 |    - Full training will be performed
+2025-09-22 06:03:52 |    - Complete ERI metrics will be available
+2025-09-22 06:03:52 |    - Attention analysis not available (CNN backbone)
+2025-09-22 06:03:52 |      Use --backbone vit for attention analysis
+2025-09-22 06:03:52 | 🧠 DATASET SELECTION:
+2025-09-22 06:03:52 |    - Backbone: resnet18
+2025-09-22 06:03:52 |    - Selected dataset: seq-cifar100-einstellung
+2025-09-22 06:03:52 |    - Contains 'einstellung': True
+2025-09-22 06:03:52 | 🐛 DEBUG MODE: Using shorter training epochs for faster testing
+2025-09-22 06:03:52 |    - Debug epochs: 10 (full training: 50)
+2025-09-22 06:03:52 | 🧠 Activating Einstellung Effect evaluation integration...
+2025-09-22 06:03:52 |    ✓ Einstellung flags added to command
+2025-09-22 06:03:52 | Starting training with comprehensive Einstellung evaluation...
+2025-09-22 06:03:52 | 🚀 COMMAND EXECUTION DEBUG:
+2025-09-22 06:03:52 |    Command: /opt/anaconda3/bin/python main.py --dataset seq-cifar100-einstellung --model sgd --backbone resnet18 --seed 42 --n_epochs 3 --batch_size 32 --lr 0.01 --num_workers 4 --non_verbose 0 --results_path ./einstellung_results/sgd_resnet18_seed42 --savecheck last --base_path ./data --einstellung_evaluation_subsets 1 --einstellung_extract_attention 1 --einstellung_apply_shortcut 1 --einstellung_adaptation_threshold 0.8
+2025-09-22 06:03:52 |    Working directory: /Users/samgu/Programming Projects/RESEARCH/shortcut-attention
+2025-09-22 06:03:52 |    Dataset argument: --dataset seq-cifar100-einstellung
+2025-09-22 06:03:52 |    Einstellung detection test: True
+2025-09-22 06:03:52 | Running command: /opt/anaconda3/bin/python main.py --dataset seq-cifar100-einstellung --model sgd --backbone resnet18 --seed 42 --n_epochs 3 --batch_size 32 --lr 0.01 --num_workers 4 --non_verbose 0 --results_path ./einstellung_results/sgd_resnet18_seed42 --savecheck last --base_path ./data --einstellung_evaluation_subsets 1 --einstellung_extract_attention 1 --einstellung_apply_shortcut 1 --einstellung_adaptation_threshold 0.8
+2025-09-22 06:03:52 | 🚀 Starting training - you should see progress output below:
+2025-09-22 06:03:52 |
+2025-09-22 06:03:53 | [INFO] 22-Sep-25 06:03:53 - Running Mammoth! on SamtekiMacBook-Pro-3.local. (if you see this message more than once, you are probably importing something wrong)
+2025-09-22 06:03:54 | [WARNING] 22-Sep-25 06:03:54 - Error in model first_stage_starprompt
+2025-09-22 06:03:54 | [WARNING] 22-Sep-25 06:03:54 - `quadprog` not found, trying with `qpsolvers`. Note that the code is only tested with `quadprog`.
+2025-09-22 06:03:54 | [WARNING] 22-Sep-25 06:03:54 - Warning: qpsolvers not found (GEM and A-GEM will not work)
+2025-09-22 06:03:54 | [WARNING] 22-Sep-25 06:03:54 - Error in model agem_r
+2025-09-22 06:03:54 | [WARNING] 22-Sep-25 06:03:54 - Error in model xder_rpc_casper
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - Note: NumExpr detected 12 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 8.
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - NumExpr defaulting to 8 threads.
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model lws
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model integrated_methods_registry
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model agem
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model icarl_casper
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model llava
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model starprompt
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model gpm_dgr_hybrid
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model cgil
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model second_stage_starprompt
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model er_ace_casper
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model derpp_casper
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model gem
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Error in model clip
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - Initializing Integrated Methods Registry...
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - Registered integrated method: gpm
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - Registered integrated method: dgr
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - Integrated Methods Registry initialized with 2 methods
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Trying to load default configuration for model sgd but no configuration file found in None.
+2025-09-22 06:03:55 | [WARNING] 22-Sep-25 06:03:55 - Default configuration file not found for dataset seq-cifar100-einstellung. Using the defaults specified in the dataset class (if available).
+2025-09-22 06:03:55 | [INFO] 22-Sep-25 06:03:55 - `lr_scheduler` set to multisteplr, overrides default from dataset.
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - Saving checkpoint into: sgd_seq-cifar100-einstellung_None_0_3_20250922-060356_e6914f7d
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -
+2025-09-22 06:03:56 | ╔═══════════════════════ CONFIGURATION ═══════════════════════╗
+2025-09-22 06:03:56 | ║ Basic arguments:
+2025-09-22 06:03:56 | ║   • backbone: resnet18
+2025-09-22 06:03:56 | ║   • dataset: seq-cifar100-einstellung
+2025-09-22 06:03:56 | ║   • load_best_args: False
+2025-09-22 06:03:56 | ║   • model: sgd
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Configuration arguments:
+2025-09-22 06:03:56 | ║   • model_config: default
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Backbone arguments:
+2025-09-22 06:03:56 | ║   • num_filters: 64
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Management arguments:
+2025-09-22 06:03:56 | ║   • base_path: ./data
+2025-09-22 06:03:56 | ║   • ckpt_name: sgd_seq-cifar100-einstellung_None_0_3_20250922-060356_e6914f7d
+2025-09-22 06:03:56 | ║   • code_optimization: 0
+2025-09-22 06:03:56 | ║   • debug_mode: False
+2025-09-22 06:03:56 | ║   • disable_log: False
+2025-09-22 06:03:56 | ║   • distributed: no
+2025-09-22 06:03:56 | ║   • enable_other_metrics: False
+2025-09-22 06:03:56 | ║   • inference_only: False
+2025-09-22 06:03:56 | ║   • non_verbose: False
+2025-09-22 06:03:56 | ║   • num_workers: 4
+2025-09-22 06:03:56 | ║   • permute_classes: False
+2025-09-22 06:03:56 | ║   • results_path: ./einstellung_results/sgd_resnet18_seed42
+2025-09-22 06:03:56 | ║   • save_checkpoint_mode: safe
+2025-09-22 06:03:56 | ║   • savecheck: last
+2025-09-22 06:03:56 | ║   • seed: 42
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Wandb arguments:
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Experiment arguments:
+2025-09-22 06:03:56 | ║   • batch_size: 32
+2025-09-22 06:03:56 | ║   • eval_future: False
+2025-09-22 06:03:56 | ║   • joint: 0
+2025-09-22 06:03:56 | ║   • label_perc: 1.000000
+2025-09-22 06:03:56 | ║   • label_perc_by_class: 1.000000
+2025-09-22 06:03:56 | ║   • lr: 0.010000
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Validation and fitting arguments:
+2025-09-22 06:03:56 | ║   • early_stopping_epsilon: 0.000001
+2025-09-22 06:03:56 | ║   • early_stopping_freq: 1
+2025-09-22 06:03:56 | ║   • early_stopping_metric: loss
+2025-09-22 06:03:56 | ║   • early_stopping_patience: 5
+2025-09-22 06:03:56 | ║   • fitting_mode: epochs
+2025-09-22 06:03:56 | ║   • n_epochs: 3
+2025-09-22 06:03:56 | ║   • validation_mode: current
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Optimizer and learning rate scheduler arguments:
+2025-09-22 06:03:56 | ║   • drop_last: False
+2025-09-22 06:03:56 | ║   • lr_milestones: [35, 45]
+2025-09-22 06:03:56 | ║   • lr_scheduler: multisteplr
+2025-09-22 06:03:56 | ║   • optim_mom: 0.000000
+2025-09-22 06:03:56 | ║   • optim_nesterov: False
+2025-09-22 06:03:56 | ║   • optim_wd: 0.000000
+2025-09-22 06:03:56 | ║   • optimizer: sgd
+2025-09-22 06:03:56 | ║   • sched_multistep_lr_gamma: 0.100000
+2025-09-22 06:03:56 | ║   • scheduler_mode: epoch
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Noise arguments:
+2025-09-22 06:03:56 | ║   • cache_path_noisy_labels: noisy_labels
+2025-09-22 06:03:56 | ║   • disable_noisy_labels_cache: False
+2025-09-22 06:03:56 | ║   • noise_rate: 0.000000
+2025-09-22 06:03:56 | ║   • noise_type: symmetric
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ║ Einstellung Effect arguments:
+2025-09-22 06:03:56 | ║   • einstellung_adaptation_threshold: 0.800000
+2025-09-22 06:03:56 | ║   • einstellung_apply_shortcut: True
+2025-09-22 06:03:56 | ║   • einstellung_evaluation_subsets: True
+2025-09-22 06:03:56 | ║   • einstellung_extract_attention: True
+2025-09-22 06:03:56 | ║   • einstellung_mask_shortcut: False
+2025-09-22 06:03:56 | ║   • einstellung_patch_color: [255, 0, 255]
+2025-09-22 06:03:56 | ║   • einstellung_patch_size: 4
+2025-09-22 06:03:56 | ║
+2025-09-22 06:03:56 | ╚════════════════════════════════════════════════════════════╝
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - 🔍 MAIN FUNCTION STARTING - Checking for Einstellung integration...
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    Dataset: seq-cifar100-einstellung
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    🧠 Einstellung dataset detected - integration should activate
+2025-09-22 06:03:56 | [WARNING] 22-Sep-25 06:03:56 - MPS support is still experimental. Use at your own risk!
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - Using device mps
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Dataset created: seq-cifar100-einstellung
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - `wandb_entity` and `wandb_project` not set. Disabling wandb.
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - Using backbone: resnet18
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - 🧠 ATTEMPTING EINSTELLUNG INTEGRATION...
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ============================================================
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - EINSTELLUNG INTEGRATION DEBUG
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ============================================================
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Dataset: seq-cifar100-einstellung
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Dataset name check: 'seq-cifar100-einstellung' contains 'einstellung': True
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Dataset name check passed - attempting to create evaluator...
+2025-09-22 06:03:56 | [WARNING] 22-Sep-25 06:03:56 - ⚠️  Attention extraction requested but not supported for backbone 'resnet18'
+2025-09-22 06:03:56 | [WARNING] 22-Sep-25 06:03:56 -    Attention analysis is only available for Vision Transformer (ViT) models
+2025-09-22 06:03:56 | [WARNING] 22-Sep-25 06:03:56 -    Disabling attention extraction for this experiment
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Evaluator creation: True
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Evaluator created successfully
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - Applying training function patches...
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Stored original training function
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Patched utils.training.train
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Stored original meta_begin_task and meta_end_task
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Patched ContinualModel.meta_begin_task and meta_end_task
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Training function patches applied
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - 🧠 EINSTELLUNG EFFECT INTEGRATION ENABLED SUCCESSFULLY
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Evaluator: Active
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Training hooks: Patched
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Subset evaluation: Enabled
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Attention extraction: Configured
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Global epoch tracking: Enabled
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ============================================================
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    ✅ Einstellung integration ENABLED successfully
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - Using ResNet as backbone
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - ✓ Model created: Sgd
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - 🚀 PATCHED TRAINING FUNCTION CALLED
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Model: Sgd
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Dataset: seq-cifar100-einstellung
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 -    - Evaluator active: True
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - 🔄 CALLING ORIGINAL TRAINING WITH EINSTELLUNG HOOKS
+2025-09-22 06:03:56 | [INFO] 22-Sep-25 06:03:56 - 🔄 Calling stored original training function...
+2025-09-22 06:03:57 | [INFO] 22-Sep-25 06:03:57 - Using 4 workers for the dataloader.
+2025-09-22 06:03:57 | [INFO] 22-Sep-25 06:03:57 - Using 4 workers for the dataloader.
+2025-09-22 06:03:57 | [INFO] 22-Sep-25 06:03:57 - 🎯 Starting task 0 - Einstellung evaluation enabled: True
+2025-09-22 06:03:57 | [INFO] 22-Sep-25 06:03:57 - Starting Einstellung evaluation for task 0
+2025-09-22 06:03:57 |
+2025-09-22 06:03:57 |   0%|          | 0/1875 [00:00<?, ?it/s]
+2025-09-22 06:04:04 | Task 1 - Epoch 1:   0%|          | 0/1875 [00:00<?, ?it/s]
+2025-09-22 06:04:04 | Task 1 - Epoch 1:   0%|          | 1/1875 [00:06<3:24:51,  6.56s/it, loss=4.19, lr=0.01]
+...
+2025-09-22 06:04:26 | Task 1 - Epoch 1:  33%|███▎      | 618/1875 [00:28<00:41, 30.13it/s, loss=2.31, lr=0.01]
+2025-09-22 06:04:26 | Task 1 - Epoch 1:  33%|███▎      | 625/1875 [00:28<00:41, 30.36it/s, loss=2.55, lr=0.01][INFO] 22-Sep-25 06:04:26 - 🔍 Running Einstellung evaluation for task 0, epoch 0 (global: 0)...
+2025-09-22 06:04:29 | [INFO] 22-Sep-25 06:04:29 - 📊 Found 4 evaluation subsets: ['T1_all', 'T2_shortcut_normal', 'T2_shortcut_masked', 'T2_nonshortcut_normal']
+2025-09-22 06:04:37 |
+2025-09-22 06:06:13 | Task 1 - Epoch 1:  33%|███▎      | 625/1875 [00:40<00:41, 30.36it/s, loss=2.55, lr=0.01][INFO] 22-Sep-25 06:06:13 - Epoch 0: T1_all accuracy = 0.2328
+2025-09-22 06:06:13 | [INFO] 22-Sep-25 06:06:13 - Epoch 0: Performance Deficit = 0.0000
+2025-09-22 06:06:13 | [INFO] 22-Sep-25 06:06:13 - ✓ Einstellung evaluation completed for epoch 0
+2025-09-22 06:06:13 | [INFO] 22-Sep-25 06:06:13 - ✓ Einstellung evaluation completed for task 0, epoch 0
+2025-09-22 06:06:13 |
+2025-09-22 06:06:19 | Task 1 - Epoch 2:  33%|███▎      | 625/1875 [02:15<00:41, 30.36it/s, loss=2.55, lr=0.01]
+...
+2025-09-22 06:06:39 | Task 1 - Epoch 2:  66%|██████▌   | 1242/1875 [02:41<00:19, 32.05it/s, loss=2.83, lr=0.01]
+2025-09-22 06:06:39 | Task 1 - Epoch 2:  67%|██████▋   | 1249/1875 [02:41<00:19, 32.07it/s, loss=2.84, lr=0.01][INFO] 22-Sep-25 06:06:39 - 🔍 Running Einstellung evaluation for task 0, epoch 1 (global: 1)...
+2025-09-22 06:06:39 | [INFO] 22-Sep-25 06:06:39 - ✓ Einstellung evaluation completed for task 0, epoch 1
+2025-09-22 06:06:39 |
+2025-09-22 06:06:44 | Task 1 - Epoch 3:  67%|██████▋   | 1250/1875 [02:41<00:19, 32.07it/s, loss=2.9, lr=0.01]
+...
+2025-09-22 06:07:03 | Task 1 - Epoch 3:  99%|█████████▉| 1865/1875 [03:06<00:00, 31.86it/s, loss=2.2, lr=0.01]
+2025-09-22 06:07:04 | Task 1 - Epoch 3: 100%|█████████▉| 1872/1875 [03:06<00:00, 31.89it/s, loss=2.8, lr=0.01][INFO] 22-Sep-25 06:07:04 - 🔍 Running Einstellung evaluation for task 0, epoch 2 (global: 2)...
+2025-09-22 06:07:04 | [INFO] 22-Sep-25 06:07:04 - ✓ Einstellung evaluation completed for task 0, epoch 2
+2025-09-22 06:07:04 |
+2025-09-22 06:07:04 | Task 1 - Epoch 3: 100%|██████████| 1875/1875 [03:06<00:00, 10.04it/s, loss=2.71, lr=0.01]
+2025-09-22 06:07:04 | [INFO] 22-Sep-25 06:07:04 - Completed Einstellung evaluation for task 0
+2025-09-22 06:07:04 | [INFO] 22-Sep-25 06:07:04 - Performing comprehensive evaluation for task 0
+2025-09-22 06:07:04 | [INFO] 22-Sep-25 06:07:04 - Performance Deficit: 0.0000
+2025-09-22 06:07:04 | [INFO] 22-Sep-25 06:07:04 - Shortcut Feature Reliance: 0.5000
+2025-09-22 06:07:04 |
+2025-09-22 06:07:08 | Evaluating:   0%|          | 0/125 [00:00<?, ?it/s]
+2025-09-22 06:07:09 | Evaluating Task 1:   1%|          | 1/125 [00:04<09:37,  4.65s/it, acc_task_1=18.8]
+2025-09-22 06:07:09 | Evaluating Task 1:   9%|▉         | 11/125 [00:04<00:35,  3.19it/s, acc_task_1=28.4]
+2025-09-22 06:07:09 | Evaluating Task 1:  18%|█▊        | 23/125 [00:04<00:12,  7.94it/s, acc_task_1=28.5]
+2025-09-22 06:07:09 | Evaluating Task 1:  28%|██▊       | 35/125 [00:04<00:06, 14.05it/s, acc_task_1=27.9]
+2025-09-22 06:07:09 | Evaluating Task 1:  38%|███▊      | 47/125 [00:05<00:03, 21.66it/s, acc_task_1=27.3]
+2025-09-22 06:07:09 | Evaluating Task 1:  47%|████▋     | 59/125 [00:05<00:02, 30.70it/s, acc_task_1=26.7]
+2025-09-22 06:07:09 | Evaluating Task 1:  57%|█████▋    | 71/125 [00:05<00:01, 40.91it/s, acc_task_1=26.1]
+2025-09-22 06:07:09 | Evaluating Task 1:  66%|██████▋   | 83/125 [00:05<00:00, 51.80it/s, acc_task_1=25.8]
+2025-09-22 06:07:09 | Evaluating Task 1:  76%|███████▌  | 95/125 [00:05<00:00, 62.80it/s, acc_task_1=25.8]
+2025-09-22 06:07:10 | Evaluating Task 1:  86%|████████▌ | 107/125 [00:05<00:00, 73.04it/s, acc_task_1=25.9]
+2025-09-22 06:07:10 | Evaluating Task 1:  95%|█████████▌| 119/125 [00:05<00:00, 81.71it/s, acc_task_1=26.2]
+2025-09-22 06:07:10 | Evaluating Task 1: 100%|██████████| 125/125 [00:06<00:00, 20.43it/s, acc_task_1=26.4]
+2025-09-22 06:07:10 | Accuracy for 1 task(s): 	 [Class-IL]: 26.38 % 	 [Task-IL]: 26.38 %
+2025-09-22 06:07:10 | [INFO] 22-Sep-25 06:07:10 - Accuracy for 1 task(s): 	 [Class-IL]: 26.38 % 	 [Task-IL]: 26.38 %
+2025-09-22 06:07:10 | 	Raw accuracy values: Class-IL [26.375] | Task-IL [26.375]
+2025-09-22 06:07:10 | [INFO] 22-Sep-25 06:07:10 - 	Raw accuracy values: Class-IL [26.375] | Task-IL [26.375]
+2025-09-22 06:07:10 |
+2025-09-22 06:07:10 |
+2025-09-22 06:07:11 | [INFO] 22-Sep-25 06:07:11 - Using 4 workers for the dataloader.
+2025-09-22 06:07:11 | [INFO] 22-Sep-25 06:07:11 - Using 4 workers for the dataloader.
+2025-09-22 06:07:11 | [INFO] 22-Sep-25 06:07:11 - 🎯 Starting task 0 - Einstellung evaluation enabled: True
+2025-09-22 06:07:11 | [INFO] 22-Sep-25 06:07:11 - Starting Einstellung evaluation for task 0
+2025-09-22 06:07:11 |
+2025-09-22 06:07:11 |   0%|          | 0/939 [00:00<?, ?it/s]
+2025-09-22 06:07:16 | Task 2 - Epoch 1:   0%|          | 0/939 [00:00<?, ?it/s]
+2025-09-22 06:07:16 | Task 2 - Epoch 1:   0%|          | 1/939 [00:04<1:09:54,  4.47s/it, loss=10.2, lr=0.01]
+...
+2025-09-22 06:07:26 | Task 2 - Epoch 1:  33%|███▎      | 309/939 [00:14<00:20, 30.48it/s, loss=1.65, lr=0.01]
+2025-09-22 06:07:26 | Task 2 - Epoch 1:  33%|███▎      | 313/939 [00:14<00:25, 24.11it/s, loss=2, lr=0.01]   [INFO] 22-Sep-25 06:07:26 - 🔍 Running Einstellung evaluation for task 0, epoch 0 (global: 3)...
+2025-09-22 06:07:29 | [INFO] 22-Sep-25 06:07:29 - 📊 Found 4 evaluation subsets: ['T1_all', 'T2_shortcut_normal', 'T2_shortcut_masked', 'T2_nonshortcut_normal']
+2025-09-22 06:07:37 |
+2025-09-22 06:09:10 | Task 2 - Epoch 1:  33%|███▎      | 313/939 [00:25<00:25, 24.11it/s, loss=2, lr=0.01][INFO] 22-Sep-25 06:09:10 - Epoch 0: T1_all accuracy = 0.0000
+2025-09-22 06:09:10 | [INFO] 22-Sep-25 06:09:10 - Epoch 0: Performance Deficit = 0.5028
+2025-09-22 06:09:10 | [INFO] 22-Sep-25 06:09:10 - ✓ Einstellung evaluation completed for epoch 0
+2025-09-22 06:09:10 | [INFO] 22-Sep-25 06:09:10 - ✓ Einstellung evaluation completed for task 0, epoch 0
+2025-09-22 06:09:10 |
+2025-09-22 06:09:15 | Task 2 - Epoch 2:  33%|███▎      | 313/939 [01:59<00:25, 24.11it/s, loss=2, lr=0.01]
+...
+2025-09-22 06:09:25 | Task 2 - Epoch 2:  66%|██████▌   | 622/939 [02:13<00:10, 31.10it/s, loss=2.06, lr=0.01]
+2025-09-22 06:09:26 | Task 2 - Epoch 2:  67%|██████▋   | 626/939 [02:14<00:10, 30.45it/s, loss=1.74, lr=0.01][INFO] 22-Sep-25 06:09:26 - 🔍 Running Einstellung evaluation for task 0, epoch 1 (global: 4)...
+2025-09-22 06:09:26 | [INFO] 22-Sep-25 06:09:26 - ✓ Einstellung evaluation completed for task 0, epoch 1
+2025-09-22 06:09:26 |
+2025-09-22 06:09:31 | Task 2 - Epoch 3:  67%|██████▋   | 626/939 [02:14<00:10, 30.45it/s, loss=1.74, lr=0.01]
+...
+2025-09-22 06:09:41 | Task 2 - Epoch 3:  99%|█████████▉| 933/939 [02:29<00:00, 31.73it/s, loss=1.39, lr=0.01]
+2025-09-22 06:09:41 | Task 2 - Epoch 3: 100%|█████████▉| 937/939 [02:29<00:00, 31.80it/s, loss=1.49, lr=0.01][INFO] 22-Sep-25 06:09:41 - 🔍 Running Einstellung evaluation for task 0, epoch 2 (global: 5)...
+2025-09-22 06:09:41 | [INFO] 22-Sep-25 06:09:41 - ✓ Einstellung evaluation completed for task 0, epoch 2
+2025-09-22 06:09:41 |
+2025-09-22 06:09:41 | Task 2 - Epoch 3: 100%|██████████| 939/939 [02:29<00:00,  6.27it/s, loss=2.17, lr=0.01]
+2025-09-22 06:09:41 | [INFO] 22-Sep-25 06:09:41 - Completed Einstellung evaluation for task 0
+2025-09-22 06:09:41 | [INFO] 22-Sep-25 06:09:41 - Performing comprehensive evaluation for task 0
+2025-09-22 06:09:41 | [INFO] 22-Sep-25 06:09:41 - Performance Deficit: 0.0000
+2025-09-22 06:09:41 | [INFO] 22-Sep-25 06:09:41 - Shortcut Feature Reliance: 0.5000
+2025-09-22 06:09:41 |
+2025-09-22 06:09:46 | Evaluating:   0%|          | 0/188 [00:00<?, ?it/s]
+2025-09-22 06:09:46 | Evaluating Task 1:   1%|          | 1/188 [00:04<15:27,  4.96s/it, acc_task_1=0]
+2025-09-22 06:09:46 | Evaluating Task 1:   7%|▋         | 13/188 [00:05<00:49,  3.55it/s, acc_task_1=0]
+2025-09-22 06:09:46 | Evaluating Task 1:  13%|█▎        | 25/188 [00:05<00:20,  8.00it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  19%|█▉        | 36/188 [00:05<00:11, 13.28it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  26%|██▌       | 48/188 [00:05<00:06, 20.51it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  32%|███▏      | 60/188 [00:05<00:04, 29.14it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  38%|███▊      | 72/188 [00:05<00:02, 38.99it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  45%|████▍     | 84/188 [00:05<00:02, 49.70it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  51%|█████     | 96/188 [00:05<00:01, 60.34it/s, acc_task_1=0]
+2025-09-22 06:09:47 | Evaluating Task 1:  57%|█████▋    | 107/188 [00:05<00:01, 69.46it/s, acc_task_1=0]
+2025-09-22 06:09:53 | Evaluating Task 1:  63%|██████▎   | 118/188 [00:06<00:00, 77.48it/s, acc_task_1=0]
+2025-09-22 06:09:53 | Evaluating Task 2:  69%|██████▊   | 129/188 [00:11<00:09,  6.51it/s, acc_task_2=27.3]
+2025-09-22 06:09:53 | Evaluating Task 2:  74%|███████▍  | 140/188 [00:11<00:05,  9.03it/s, acc_task_2=27.9]
+2025-09-22 06:09:53 | Evaluating Task 2:  81%|████████  | 152/188 [00:11<00:02, 12.75it/s, acc_task_2=28]
+2025-09-22 06:09:53 | Evaluating Task 2:  87%|████████▋ | 164/188 [00:11<00:01, 17.61it/s, acc_task_2=27.6]
+2025-09-22 06:09:53 | Evaluating Task 2:  94%|█████████▎| 176/188 [00:11<00:00, 23.79it/s, acc_task_2=27.2]
+2025-09-22 06:09:53 | Evaluating Task 2: 100%|██████████| 188/188 [00:11<00:00, 31.20it/s, acc_task_2=27.5]
+2025-09-22 06:09:53 | Evaluating Task 2: 100%|██████████| 188/188 [00:12<00:00, 15.33it/s, acc_task_2=27.5]
+2025-09-22 06:09:53 | Accuracy for 2 task(s): 	 [Class-IL]: 13.73 % 	 [Task-IL]: 18.31 %
+2025-09-22 06:09:53 | [INFO] 22-Sep-25 06:09:53 - Accuracy for 2 task(s): 	 [Class-IL]: 13.73 % 	 [Task-IL]: 18.31 %
+2025-09-22 06:09:53 | 	Raw accuracy values: Class-IL [0.0, 27.450000000000003] | Task-IL [9.175, 27.450000000000003]
+2025-09-22 06:09:53 | [INFO] 22-Sep-25 06:09:53 - 	Raw accuracy values: Class-IL [0.0, 27.450000000000003] | Task-IL [9.175, 27.450000000000003]
+2025-09-22 06:09:53 |
+2025-09-22 06:09:53 |
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - Checkpoint for task 1 saved at checkpoints/sgd_seq-cifar100-einstellung_None_0_3_20250922-060356_e6914f7d_last
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - System stats:
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 	Initial CPU memory usage: 609216.00 MB
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 	Average CPU memory usage: 1174171.25 MB
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 	Final CPU memory usage: 1258592.00 MB
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 	Max CPU memory usage: 1258592.00 MB
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - Logging results and arguments in ./data/./einstellung_results/sgd_resnet18_seed42/class-il/seq-cifar100-einstellung/sgd/logs.pyd
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - ✓ Original training function completed successfully
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 🔄 ORIGINAL TRAINING WITH HOOKS COMPLETED
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - Exported Einstellung results to ./einstellung_results/sgd_resnet18_seed42/einstellung_final_results.json
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 📊 CSV Export Debug - Timeline data entries: 2
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 📊 Processing 2 timeline entries for CSV export...
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - ✅ Exported 8 timeline entries to CSV: ./einstellung_results/sgd_resnet18_seed42/einstellung_final_results_eri_sc_metrics.csv
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 -    Sample epochs: [0.0]
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 -    Splits: ['T1_all', 'T2_nonshortcut_normal', 'T2_shortcut_masked', 'T2_shortcut_normal']
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - ✓ Exported Einstellung results to: ./einstellung_results/sgd_resnet18_seed42/einstellung_final_results.json
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 📊 CSV Export Debug - Timeline data entries: 2
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 📊 Processing 2 timeline entries for CSV export...
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - ✅ Exported 8 timeline entries to CSV: ./einstellung_results/sgd_resnet18_seed42/eri_sc_metrics.csv
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 -    Sample epochs: [0.0]
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 -    Splits: ['T1_all', 'T2_nonshortcut_normal', 'T2_shortcut_masked', 'T2_shortcut_normal']
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - ✓ Exported Einstellung CSV for visualization: ./einstellung_results/sgd_resnet18_seed42/eri_sc_metrics.csv
+2025-09-22 06:09:54 | [INFO] 22-Sep-25 06:09:54 - 🏁 PATCHED TRAINING FUNCTION COMPLETED
+2025-09-22 06:09:56 | ✓ Command execution completed
+2025-09-22 06:09:56 | ========================================
+2025-09-22 06:09:56 | EXPERIMENT RESULTS
+2025-09-22 06:09:56 | ========================================
+2025-09-22 06:09:56 | Final accuracy: 13.7%
+2025-09-22 06:09:56 | 📈 RAW ACCURACIES
+2025-09-22 06:09:56 |    Class-IL: [0.0, 27.450000000000003]
+2025-09-22 06:09:56 |    Task-IL: [9.175, 27.450000000000003]
+2025-09-22 06:09:56 | Output directory: ./einstellung_results/sgd_resnet18_seed42
+2025-09-22 06:09:56 | Used checkpoint: False
+2025-09-22 06:09:56 | 📄 Comprehensive Einstellung report: einstellung_results/sgd_resnet18_seed42/reports/comprehensive_einstellung_report.html
+2025-09-22 06:09:57 | 📄 Standard report generated: einstellung_results/sgd_resnet18_seed42/reports/experiment_report.html
+2025-09-22 06:09:57 | 🎨 Generating ERI visualization system outputs...
+2025-09-22 06:09:57 | ✅ ERI visualization system outputs generated successfully
